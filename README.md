@@ -15,7 +15,7 @@ The API stores only a hash of the response code. The app has no support secret. 
 
 1. Connect the Netlify site for `cleanphone-mobile.com` to this GitHub repository and deploy it.
 2. Keep `SUPPORT_CODES_ENABLED` unset until the support workflow and privacy notice are approved.
-3. In Netlify environment variables, set `SUPPORT_AGENTS_JSON` to a JSON object mapping each support agent ID to a separate random secret of at least 32 characters. Set it for the **Functions runtime only**; never put agent tokens in site JavaScript, build output, or GitHub.
+3. In Netlify environment variables, set a separate random secret of at least 32 characters for each agent, using names such as `SUPPORT_AGENT_TOKEN_HQ`. Set them for the **Functions runtime only**; never put agent tokens in site JavaScript, build output, or GitHub.
 4. After the support workflow and privacy notice are ready, set `SUPPORT_CODES_ENABLED=true` for the **Functions runtime only**.
 5. Give the app the API base URL `https://cleanphone-mobile.com` when building: `-PcleanphoneSupportApiUrl=https://cleanphone-mobile.com`.
 6. Build and install that app version, then test request-code creation, support issuance, expiry, wrong-code limits, and the group-only unlock on the A16.

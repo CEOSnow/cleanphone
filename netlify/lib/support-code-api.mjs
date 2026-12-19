@@ -207,9 +207,11 @@ function safeHashEqual(expectedHex, receivedHex) {
 }
 
 function parseAgents(raw) {
-  if (typeof raw !== 'string' || !raw.trim()) throw new ApiError(503, 'support_not_configured');
-  let parsed;
-  try { parsed = JSON.parse(raw); } catch { throw new ApiError(503, 'support_not_configured'); }
+  let parsed = raw;
+  if (typeof raw === 'string') {
+    if (!raw.trim()) throw new ApiError(503, 'support_not_configured');
+    try { parsed = JSON.parse(raw); } catch { throw new ApiError(503, 'support_not_configured'); }
+  }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new ApiError(503, 'support_not_configured');
   const agents = new Map(Object.entries(parsed));
   if (agents.size === 0 || [...agents].some(([id, token]) =>
